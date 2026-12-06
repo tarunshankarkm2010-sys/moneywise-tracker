@@ -28,8 +28,7 @@ MoneyWise is a responsive, browser-based personal finance tracker built for stud
 ![Dashboard](Capture.JPG)
 
 ### Mobile Responsive View
-![Mobile View](<img width="738" height="1600" alt="capturemobile" src="https://github.com/user-attachments/assets/550e2b81-88d5-473c-9173-56951cb81492" />
-)
+![Mobile View]()
 
 ## Tools, Libraries & AI Used
 - **Languages & Web Standards:** HTML5, CSS3, Vanilla JavaScript (ES6+), HTML5 Canvas API, Browser `localStorage` API (no external third-party JS/CSS libraries used).
