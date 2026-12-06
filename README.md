@@ -15,6 +15,15 @@ MoneyWise is a responsive, browser-based personal finance tracker built for stud
 - **Extras:** Customizable local student profile menu, animated background financial trend lines, and an in-app Information & Saving Tips guide.
 
 ## Screenshots
+#[Dashboard](Capture.JPG)
+#[Dashboard](Capture1.JPG)
+#[Dashboard](Capture2.JPG)
+#[Dashboard](Capture3.JPG)
+#[Dashboard](Capture4.JPG)
+#[Dashboard](Capture5.JPG)
+#[Dashboard](Capture6.JPG)
+#[Dashboard](Capture7.JPG)
+#[Dashboard](Capture8.JPG)
 ### Desktop Dashboard & Smart Alerts
 ![Desktop Dashboard](dashboard.png)
 
