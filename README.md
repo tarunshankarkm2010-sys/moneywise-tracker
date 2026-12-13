@@ -3,9 +3,7 @@
 MoneyWise is a responsive, browser-based personal finance tracker built for students to record pocket money received and daily expenses, visualize category-wise spending, and track progress toward a dated savings goal—with zero login or backend required.
 
 ## Live Demo
-- **Live App: - **Live App:** [https://tarunshankarkrm2010-sys.github.io/moneywise-tracker/](https://tarunshankarkrm2010-sys.github.io/moneywise-tracker/)
--
--** 
+- **Live App: - **Live App:https://tarunshankarkm2010-sys.github.io/moneywise-tracker/** 
 
 ## Key Features
 - **F1 — Add Entry with Validation:** Log transactions with date, Money In/Out, category, positive rupee amount (`₹`), and optional notes. Rejects blank fields, zero/negative amounts, invalid calendar dates, and future dates.
