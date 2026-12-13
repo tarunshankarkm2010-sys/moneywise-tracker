@@ -22,7 +22,6 @@
       --warn-bg: #fef3c7;
       --radius: 12px;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
     }
 
     * {
@@ -37,424 +36,46 @@
       color: var(--text);
       line-height: 1.5;
       padding-bottom: 48px;
-      position: relative;
-      overflow-x: hidden;
     }
 
-    /* Animated Background Canvas (Moving lines representing MoneyWise) */
-    #bgLinesCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Animated Marquee Ribbon below Header */
-    .ticker-bar {
-      position: relative;
-      z-index: 15;
-      background: linear-gradient(90deg, #1e3a8a, #2563eb, #0d9488, #2563eb, #1e3a8a);
-      background-size: 200% 100%;
-      animation: gradientFlow 10s linear infinite;
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 600;
-      overflow: hidden;
-      white-space: nowrap;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    @keyframes gradientFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .ticker-track {
-      display: inline-flex;
-      gap: 36px;
-      padding: 6px 0;
-      animation: marqueeScroll 28s linear infinite;
-    }
-
-    .ticker-track:hover {
-      animation-play-state: paused;
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .ticker-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      letter-spacing: 0.02em;
-    }
-
-    .ticker-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #93c5fd;
-    }
-
-    /* Sticky Header */
     header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 16px 20px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 20;
     }
 
     .header-inner {
       max-width: 1080px;
       margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #16a34a);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
-      flex-shrink: 0;
-    }
-
     .brand h1 {
-      font-size: 1.3rem;
-      font-weight: 800;
+      font-size: 1.35rem;
+      font-weight: 700;
       color: var(--primary);
       letter-spacing: -0.02em;
-      line-height: 1.2;
     }
 
     .brand p {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    /* Top-Right Navigation + User Profile Menu */
-    .header-right {
+    .header-actions {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .nav-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: #eff6ff;
-    }
-
-    .profile-menu-wrap {
-      position: relative;
-    }
-
-    .profile-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px 5px 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-
-    .profile-trigger:hover {
-      border-color: var(--primary);
-      background: var(--surface-alt);
-    }
-
-    .avatar-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .profile-chevron {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .profile-dropdown {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 8px);
-      width: 280px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow-lg);
-      padding: 14px;
-      display: none;
-      z-index: 50;
-    }
-
-    .profile-dropdown.open {
-      display: block;
-      animation: fadeSlideDown 0.16s ease-out;
-    }
-
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .profile-card-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .profile-card-head .avatar-circle {
-      width: 40px;
-      height: 40px;
-      font-size: 1rem;
-    }
-
-    .profile-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .profile-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .profile-stats-mini {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      font-size: 0.78rem;
-    }
-
-    .profile-stats-mini span {
-      display: block;
-      color: var(--muted);
-    }
-
-    .profile-stats-mini strong {
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-
-    .menu-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 8px 0;
-    }
-
-    .dropdown-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .dropdown-item:hover {
-      background: var(--surface-alt);
-      color: var(--primary);
-    }
-
-    .dropdown-item.danger {
-      color: var(--out-color);
-    }
-
-    .dropdown-item.danger:hover {
-      background: var(--out-bg);
-    }
-
-    /* Inline Profile Edit Box inside Dropdown */
-    .profile-edit-box {
-      display: none;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    .profile-edit-box.open {
-      display: grid;
-      gap: 8px;
-    }
-
-    .profile-edit-box input {
-      padding: 6px 9px;
-      font-size: 0.82rem;
-    }
-
-    /* Information Modal / Drawer ("About & Information Menu") */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 580px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: var(--shadow-lg);
-      animation: fadeSlideDown 0.18s ease-out;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .modal-header h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .info-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .info-tab-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .info-tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .info-panel {
-      display: none;
-      font-size: 0.9rem;
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .info-panel.active {
-      display: block;
-    }
-
-    .info-panel h3 {
-      font-size: 0.98rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .info-panel p {
-      margin-bottom: 10px;
-      color: #334155;
-    }
-
-    .info-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .info-list li {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.85rem;
-    }
-
-    /* Main Container */
     .container {
-      position: relative;
-      z-index: 10;
       max-width: 1080px;
       margin: 20px auto;
       padding: 0 16px;
@@ -520,8 +141,7 @@
 
     /* Cards & Summary Grid */
     .card {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(4px);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
@@ -545,7 +165,7 @@
     }
 
     .stat-box {
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
@@ -841,12 +461,6 @@
       .filter-bar {
         grid-template-columns: 1fr;
       }
-      .brand p {
-        display: none;
-      }
-      .profile-dropdown {
-        width: 260px;
-      }
       th:nth-child(4), td:nth-child(4) {
         max-width: 130px;
         word-break: break-word;
@@ -856,160 +470,18 @@
 </head>
 <body>
 
-  <!-- Moving Financial Lines Background Canvas -->
-  <canvas id="bgLinesCanvas" aria-hidden="true"></canvas>
-
-  <!-- Sticky Header with Info Menu & Top-Right User Profile Menu -->
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-logo">₹</div>
-        <div>
-          <h1>MoneyWise</h1>
-          <p>Smart Student Pocket Money &amp; Savings Tracker</p>
-        </div>
+        <h1>MoneyWise</h1>
+        <p>Pocket Money &amp; Savings Tracker</p>
       </div>
-
-      <div class="header-right">
-        <!-- Information Menu Button -->
-        <button type="button" class="nav-btn" id="openInfoMenuBtn" aria-haspopup="dialog">
-          <span>ℹ️ Our Info &amp; Guide</span>
-        </button>
-
-        <!-- Top-Right User Profile Menu -->
-        <div class="profile-menu-wrap" id="profileMenuWrap">
-          <button type="button" class="profile-trigger" id="profileTriggerBtn" aria-expanded="false" aria-haspopup="true">
-            <span class="avatar-circle" id="headerAvatar">S</span>
-            <span id="headerUserName">Student</span>
-            <span class="profile-chevron">▼</span>
-          </button>
-
-          <div class="profile-dropdown" id="profileDropdown" role="menu">
-            <div class="profile-card-head">
-              <div class="avatar-circle" id="dropdownAvatar">S</div>
-              <div>
-                <div class="profile-name" id="dropdownUserName">Student Saver</div>
-                <div class="profile-sub" id="dropdownUserTag">Local Browser Profile • Offline Ready</div>
-              </div>
-            </div>
-
-            <div class="profile-stats-mini">
-              <div>
-                <span>Balance</span>
-                <strong id="menuBalance">₹0</strong>
-              </div>
-              <div>
-                <span>Goal Progress</span>
-                <strong id="menuGoalPct">0%</strong>
-              </div>
-            </div>
-
-            <button type="button" class="dropdown-item" id="toggleEditProfileBtn">
-              <span>✏️ Customize Profile Name</span>
-            </button>
-
-            <div class="profile-edit-box" id="profileEditBox">
-              <input type="text" id="profileNameInput" maxlength="24" placeholder="Enter display name (fictional)" />
-              <input type="text" id="profileTagInput" maxlength="32" placeholder="e.g. Class 11 • Saving for Headphones" />
-              <button type="button" class="btn-primary" id="saveProfileBtn" style="padding:6px 10px; font-size:0.8rem;">Save Profile</button>
-            </div>
-
-            <button type="button" class="dropdown-item" id="toggleLinesBtn">
-              <span>〰️ Moving Background Lines</span>
-              <span id="linesStatusBadge" style="font-size:0.75rem; color:var(--primary);">ON</span>
-            </button>
-
-            <div class="menu-divider"></div>
-
-            <button type="button" class="dropdown-item" id="loadSampleBtn">
-              <span>📊 Load Sample Data</span>
-            </button>
-            <button type="button" class="dropdown-item danger" id="clearAllBtn">
-              <span>🗑️ Reset All Data</span>
-            </button>
-          </div>
-        </div>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" id="loadSampleBtn">Load Sample Data</button>
+        <button type="button" class="btn-secondary" id="clearAllBtn">Reset All</button>
       </div>
     </div>
   </header>
-
-  <!-- Moving Ticker Ribbon Representing Website Identity -->
-  <div class="ticker-bar" aria-label="MoneyWise Live Highlights">
-    <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-item"><span class="ticker-dot"></span> MoneyWise • Track Every Rupee Smartly</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> Real-Time Goal Calculator &amp; Daily Savings Targets</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> 100% Private Browser Storage — No Login Needed</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> Instant Category Insights &amp; Weekly Spending Alerts</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> Built for Students on Laptop &amp; Mobile</span>
-      <!-- Duplicate sequence for seamless infinite loop -->
-      <span class="ticker-item"><span class="ticker-dot"></span> MoneyWise • Track Every Rupee Smartly</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> Real-Time Goal Calculator &amp; Daily Savings Targets</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> 100% Private Browser Storage — No Login Needed</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> Instant Category Insights &amp; Weekly Spending Alerts</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> Built for Students on Laptop &amp; Mobile</span>
-    </div>
-  </div>
-
-  <!-- Information Menu Modal -->
-  <div class="modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="infoModalTitle">About MoneyWise — Our Information</h2>
-        <button type="button" class="btn-secondary" id="closeInfoModalBtn" style="padding:5px 10px;">✕ Close</button>
-      </div>
-
-      <div class="info-tabs" role="tablist">
-        <button type="button" class="info-tab-btn active" data-tab="about">About Website</button>
-        <button type="button" class="info-tab-btn" data-tab="features">6 Core Features</button>
-        <button type="button" class="info-tab-btn" data-tab="privacy">Privacy &amp; Storage</button>
-        <button type="button" class="info-tab-btn" data-tab="tips">Student Saving Tips</button>
-      </div>
-
-      <div class="info-panel active" id="tab-about">
-        <h3>Why We Built MoneyWise</h3>
-        <p>
-          <strong>MoneyWise</strong> is a simple, student-friendly personal finance and pocket money tracker designed to answer two everyday questions: <em>"Where did my pocket money go?"</em> and <em>"How much do I need to save each day to hit my goal?"</em>
-        </p>
-        <ul class="info-list">
-          <li><strong>Mission:</strong> Help students build healthy budgeting habits early with clear visual feedback and zero clutter.</li>
-          <li><strong>Cross-Device Ready:</strong> Designed to work seamlessly on both laptop screens and mobile phones without needing an account.</li>
-          <li><strong>Dynamic Visuals:</strong> Live flowing trend lines in the background reflect continuous financial growth and cash-flow awareness.</li>
-        </ul>
-      </div>
-
-      <div class="info-panel" id="tab-features">
-        <h3>What You Can Do in MoneyWise</h3>
-        <ul class="info-list">
-          <li><strong>F1 — Add Entries:</strong> Log pocket money received or expenses spent with date, category, rupee amount, and notes—with strict input validation.</li>
-          <li><strong>F2 — Saved History:</strong> View all records sorted newest-first, automatically saved in your browser across page refreshes.</li>
-          <li><strong>F3 — Edit &amp; Delete:</strong> Fix mistakes or remove entries anytime with immediate updates to totals, charts, and alerts.</li>
-          <li><strong>F4 — Filter &amp; Search:</strong> Search by keyword or filter by category and custom date ranges.</li>
-          <li><strong>F5 — Goal &amp; Dashboard:</strong> Track total money in, total spent, net balance, category donut chart, and goal progress bar.</li>
-          <li><strong>F6 — Smart Alerts:</strong> Get automated daily savings targets based on your deadline, top spending category share, and 7-day weekly spend.</li>
-        </ul>
-      </div>
-
-      <div class="info-panel" id="tab-privacy">
-        <h3>Your Data Stays on Your Device</h3>
-        <p>
-          MoneyWise operates 100% locally inside your web browser using <code>localStorage</code>.
-        </p>
-        <ul class="info-list">
-          <li><strong>No Login or Server:</strong> No account creation, passwords, or cloud uploads are ever required.</li>
-          <li><strong>Sample Data Safe:</strong> Use fictional or sample entries anytime; reset or reload sample data from the top-right profile menu.</li>
-        </ul>
-      </div>
-
-      <div class="info-panel" id="tab-tips">
-        <h3>Smart Habits for Students</h3>
-        <ul class="info-list">
-          <li><strong>Pay Your Goal First:</strong> Whenever you receive pocket money, check your daily savings alert and set aside that amount before spending on snacks or entertainment.</li>
-          <li><strong>Watch Category Shares:</strong> If one non-essential category crosses 45% of total spending, MoneyWise highlights it in amber so you can rebalance.</li>
-          <li><strong>Review Weekly:</strong> Check the 7-day spending alert every Sunday to stay on track for your target date.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
 
   <main class="container">
 
@@ -1180,8 +652,7 @@
     (function () {
       const STORAGE_KEYS = {
         TX: "moneywise_transactions_v1",
-        GOAL: "moneywise_goal_v1",
-        PROFILE: "moneywise_profile_v1"
+        GOAL: "moneywise_goal_v1"
       };
 
       const CATEGORY_COLORS = {
@@ -1193,173 +664,7 @@
         "Other": "#64748b"
       };
 
-      // ==========================================
-      // 1. MOVING LINES BACKGROUND ANIMATION
-      // ==========================================
-      const bgCanvas = document.getElementById("bgLinesCanvas");
-      const bgCtx = bgCanvas.getContext("2d");
-      let linesEnabled = true;
-      let wavePhase = 0;
-
-      function resizeBgCanvas() {
-        bgCanvas.width = window.innerWidth;
-        bgCanvas.height = window.innerHeight;
-      }
-      window.addEventListener("resize", resizeBgCanvas);
-      resizeBgCanvas();
-
-      const waveConfigs = [
-        { amp: 28, freq: 0.0045, speed: 0.018, yRatio: 0.22, color: "rgba(37, 99, 235, 0.13)", width: 2.2 },
-        { amp: 36, freq: 0.0032, speed: 0.012, yRatio: 0.48, color: "rgba(22, 163, 74, 0.11)", width: 2.0 },
-        { amp: 22, freq: 0.0060, speed: 0.022, yRatio: 0.76, color: "rgba(14, 165, 233, 0.12)", width: 1.8 },
-        { amp: 42, freq: 0.0025, speed: 0.009, yRatio: 0.62, color: "rgba(99, 102, 241, 0.09)", width: 1.5 }
-      ];
-
-      function animateMovingLines() {
-        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-
-        if (linesEnabled) {
-          // Subtle financial grid lines drifting horizontally
-          const gridSpacing = 90;
-          const offsetX = (wavePhase * 18) % gridSpacing;
-          bgCtx.strokeStyle = "rgba(148, 163, 184, 0.08)";
-          bgCtx.lineWidth = 1;
-
-          for (let x = -gridSpacing + offsetX; x < bgCanvas.width + gridSpacing; x += gridSpacing) {
-            bgCtx.beginPath();
-            bgCtx.moveTo(x, 0);
-            bgCtx.lineTo(x, bgCanvas.height);
-            bgCtx.stroke();
-          }
-
-          // Flowing growth/cash-flow waves
-          waveConfigs.forEach((w, idx) => {
-            bgCtx.beginPath();
-            bgCtx.strokeStyle = w.color;
-            bgCtx.lineWidth = w.width;
-
-            const baseY = bgCanvas.height * w.yRatio;
-            for (let x = 0; x <= bgCanvas.width; x += 8) {
-              const y =
-                baseY +
-                Math.sin(x * w.freq + wavePhase * (1 + idx * 0.25)) * w.amp +
-                Math.cos(x * w.freq * 0.5 - wavePhase * 0.7) * (w.amp * 0.4);
-              if (x === 0) bgCtx.moveTo(x, y);
-              else bgCtx.lineTo(x, y);
-            }
-            bgCtx.stroke();
-          });
-
-          wavePhase += 0.025;
-        }
-
-        requestAnimationFrame(animateMovingLines);
-      }
-      animateMovingLines();
-
-      // ==========================================
-      // 2. USER PROFILE MENU & INFORMATION MODAL
-      // ==========================================
-      let userProfile = {
-        name: "Kabir (Student)",
-        tag: "Saving for Headphones • Local Profile",
-        linesOn: true
-      };
-
-      const profileMenuWrap = document.getElementById("profileMenuWrap");
-      const profileTriggerBtn = document.getElementById("profileTriggerBtn");
-      const profileDropdown = document.getElementById("profileDropdown");
-      const toggleEditProfileBtn = document.getElementById("toggleEditProfileBtn");
-      const profileEditBox = document.getElementById("profileEditBox");
-      const profileNameInput = document.getElementById("profileNameInput");
-      const profileTagInput = document.getElementById("profileTagInput");
-      const saveProfileBtn = document.getElementById("saveProfileBtn");
-      const toggleLinesBtn = document.getElementById("toggleLinesBtn");
-      const linesStatusBadge = document.getElementById("linesStatusBadge");
-
-      function renderProfileUI() {
-        const displayName = userProfile.name.trim() || "Student";
-        const initial = displayName.charAt(0).toUpperCase();
-        document.getElementById("headerAvatar").textContent = initial;
-        document.getElementById("dropdownAvatar").textContent = initial;
-        document.getElementById("headerUserName").textContent = displayName.split(" ")[0];
-        document.getElementById("dropdownUserName").textContent = displayName;
-        document.getElementById("dropdownUserTag").textContent = userProfile.tag || "Local Browser Profile";
-
-        linesEnabled = userProfile.linesOn !== false;
-        linesStatusBadge.textContent = linesEnabled ? "ON" : "OFF";
-        linesStatusBadge.style.color = linesEnabled ? "var(--primary)" : "var(--muted)";
-      }
-
-      function saveProfile() {
-        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(userProfile));
-      }
-
-      profileTriggerBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = profileDropdown.classList.toggle("open");
-        profileTriggerBtn.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!profileMenuWrap.contains(e.target)) {
-          profileDropdown.classList.remove("open");
-          profileTriggerBtn.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      toggleEditProfileBtn.addEventListener("click", () => {
-        profileEditBox.classList.toggle("open");
-        profileNameInput.value = userProfile.name;
-        profileTagInput.value = userProfile.tag;
-      });
-
-      saveProfileBtn.addEventListener("click", () => {
-        userProfile.name = profileNameInput.value.trim() || "Student";
-        userProfile.tag = profileTagInput.value.trim() || "Local Browser Profile";
-        saveProfile();
-        renderProfileUI();
-        profileEditBox.classList.remove("open");
-      });
-
-      toggleLinesBtn.addEventListener("click", () => {
-        userProfile.linesOn = !linesEnabled;
-        saveProfile();
-        renderProfileUI();
-      });
-
-      // Information Menu Modal Logic
-      const infoModalBackdrop = document.getElementById("infoModalBackdrop");
-      const openInfoMenuBtn = document.getElementById("openInfoMenuBtn");
-      const closeInfoModalBtn = document.getElementById("closeInfoModalBtn");
-
-      openInfoMenuBtn.addEventListener("click", () => {
-        infoModalBackdrop.classList.add("open");
-      });
-
-      closeInfoModalBtn.addEventListener("click", () => {
-        infoModalBackdrop.classList.remove("open");
-      });
-
-      infoModalBackdrop.addEventListener("click", (e) => {
-        if (e.target === infoModalBackdrop) {
-          infoModalBackdrop.classList.remove("open");
-        }
-      });
-
-      document.querySelectorAll(".info-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".info-tab-btn").forEach((b) => b.classList.remove("active"));
-          document.querySelectorAll(".info-panel").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          const targetPanel = document.getElementById("tab-" + btn.getAttribute("data-tab"));
-          if (targetPanel) targetPanel.classList.add("active");
-        });
-      });
-
-      // ==========================================
-      // 3. CORE TRACKER HELPERS & STATE
-      // ==========================================
+      // Helper: Today's local YYYY-MM-DD
       function getTodayStr() {
         const now = new Date();
         const y = now.getFullYear();
@@ -1368,6 +673,7 @@
         return `${y}-${m}-${d}`;
       }
 
+      // Helper: Offset date string by N days
       function getOffsetDateStr(days) {
         const d = new Date();
         d.setDate(d.getDate() + days);
@@ -1377,6 +683,7 @@
         return `${y}-${m}-${day}`;
       }
 
+      // Validate real calendar date (e.g., reject 2026-02-30)
       function isValidCalendarDate(dateStr) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
         const [y, m, d] = dateStr.split("-").map(Number);
@@ -1385,6 +692,7 @@
         return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
       }
 
+      // Format Rupee currency
       function formatINR(num) {
         return "₹" + Number(num).toLocaleString("en-IN", {
           minimumFractionDigits: num % 1 === 0 ? 0 : 2,
@@ -1392,6 +700,7 @@
         });
       }
 
+      // Seed fictional sample data if storage is empty on first launch
       function getDefaultSampleData() {
         return [
           {
@@ -1433,6 +742,7 @@
         ];
       }
 
+      // State
       let transactions = [];
       let goal = { amount: 2000, date: getOffsetDateStr(20) };
 
@@ -1445,19 +755,11 @@
             transactions = getDefaultSampleData();
             saveTransactions();
           }
-
           const rawGoal = localStorage.getItem(STORAGE_KEYS.GOAL);
           if (rawGoal !== null) {
             goal = JSON.parse(rawGoal);
           } else {
             saveGoal();
-          }
-
-          const rawProfile = localStorage.getItem(STORAGE_KEYS.PROFILE);
-          if (rawProfile !== null) {
-            userProfile = { ...userProfile, ...JSON.parse(rawProfile) };
-          } else {
-            saveProfile();
           }
         } catch (e) {
           transactions = getDefaultSampleData();
@@ -1493,8 +795,10 @@
       const filterFromEl = document.getElementById("filterFrom");
       const filterToEl = document.getElementById("filterTo");
 
+      // Initialize default date input
       txDateEl.value = getTodayStr();
 
+      // Auto-select sensible category when switching Money In / Out
       txTypeEl.addEventListener("change", () => {
         if (txTypeEl.value === "in") {
           txCategoryEl.value = "Pocket Money";
@@ -1622,7 +926,7 @@
         renderHistory();
       });
 
-      // Sample Data & Reset Controls (in Profile Menu)
+      // Sample Data & Reset Controls
       document.getElementById("loadSampleBtn").addEventListener("click", () => {
         transactions = getDefaultSampleData();
         goal = { amount: 2000, date: getOffsetDateStr(20) };
@@ -1630,7 +934,6 @@
         saveGoal();
         resetEntryForm();
         renderAll();
-        profileDropdown.classList.remove("open");
       });
 
       document.getElementById("clearAllBtn").addEventListener("click", () => {
@@ -1641,10 +944,10 @@
           saveGoal();
           resetEntryForm();
           renderAll();
-          profileDropdown.classList.remove("open");
         }
       });
 
+      // Render Summary, Goal Progress, Smart Alerts, Chart, and History
       function renderAll() {
         let totalIn = 0;
         let totalOut = 0;
@@ -1667,19 +970,13 @@
         balEl.textContent = formatINR(balance);
         balEl.style.color = balance < 0 ? "var(--out-color)" : "var(--text)";
 
-        // Sync mini stats in User Profile Menu
-        document.getElementById("menuBalance").textContent = formatINR(balance);
-        const menuPct = goal && goal.amount > 0
-          ? Math.min(100, Math.round((Math.max(0, balance) / goal.amount) * 100))
-          : 0;
-        document.getElementById("menuGoalPct").textContent = `${menuPct}%`;
-
         renderGoal(balance);
         renderAlerts(balance, totalOut, expenseByCategory);
         renderChart(totalOut, expenseByCategory);
         renderHistory();
       }
 
+      // F5: Goal Progress Bar
       function renderGoal(balance) {
         if (goal && goal.amount > 0) {
           goalAmountEl.value = goal.amount;
@@ -1732,11 +1029,13 @@
         return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
       }
 
+      // F6: Smart Alerts (at least 2 dynamic alerts, including date-based goal math)
       function renderAlerts(balance, totalOut, expenseByCategory) {
         const container = document.getElementById("smartAlerts");
         container.innerHTML = "";
         const alerts = [];
 
+        // Alert 1: Date-based savings goal alert
         if (goal && goal.amount > 0 && goal.date) {
           const currentSaved = Math.max(0, balance);
           const remaining = goal.amount - currentSaved;
@@ -1766,6 +1065,7 @@
           });
         }
 
+        // Alert 2: Top spending category percentage share
         const categories = Object.entries(expenseByCategory);
         if (totalOut > 0 && categories.length > 0) {
           categories.sort((a, b) => b[1] - a[1]);
@@ -1782,6 +1082,7 @@
           });
         }
 
+        // Alert 3: Last 7 days ("This week") activity summary
         const sevenDaysAgo = getOffsetDateStr(-6);
         const todayStr = getTodayStr();
         const weeklySpent = transactions
@@ -1803,6 +1104,7 @@
         });
       }
 
+      // F5: Category Donut Chart (pure HTML5 Canvas, zero external dependencies)
       function renderChart(totalOut, expenseByCategory) {
         const canvas = document.getElementById("categoryChart");
         const ctx = canvas.getContext("2d");
@@ -1849,6 +1151,7 @@
 
           startAngle += sliceAngle;
 
+          // Legend item
           const pct = Math.round((amt / totalOut) * 100);
           const item = document.createElement("div");
           item.className = "legend-item";
@@ -1862,6 +1165,7 @@
           legendEl.appendChild(item);
         });
 
+        // Center total label
         ctx.fillStyle = "#0f172a";
         ctx.font = "700 15px sans-serif";
         ctx.textAlign = "center";
@@ -1873,6 +1177,7 @@
         ctx.fillText("Total Spent", cx, cy + 11);
       }
 
+      // F2, F3, F4: Saved History (Newest First + Filter/Search + Edit/Delete)
       function renderHistory() {
         const tbody = document.getElementById("historyBody");
         const countEl = document.getElementById("recordCount");
@@ -1882,6 +1187,7 @@
         const fromDate = filterFromEl.value;
         const toDate = filterToEl.value;
 
+        // Sort newest first by date, then createdAt
         const sorted = [...transactions].sort((a, b) => {
           if (b.date !== a.date) return b.date.localeCompare(a.date);
           return (b.createdAt || 0) - (a.createdAt || 0);
@@ -1929,6 +1235,7 @@
           tbody.appendChild(tr);
         });
 
+        // Attach Edit & Delete handlers
         tbody.querySelectorAll(".btn-edit").forEach((btn) => {
           btn.addEventListener("click", () => startEdit(btn.getAttribute("data-id")));
         });
@@ -1976,7 +1283,6 @@
 
       // Initialize app
       loadState();
-      renderProfileUI();
       renderAll();
     })();
   </script>
